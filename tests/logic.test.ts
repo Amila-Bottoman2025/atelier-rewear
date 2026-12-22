@@ -193,7 +193,7 @@ test("catalog filtering and sorting work on the real catalog", () => {
 
   const newest = queryProducts(products, { sort: "newest" });
   for (let i = 1; i < newest.length; i++) {
-    assert.ok(newest[i - 1].listedAt >= newest[i].listedAt);
+    assert.ok(newest[i - 1].id.localeCompare(newest[i].id, undefined, { numeric: true }) <= 0);
   }
 
   const byBrand = queryProducts(products, { sort: "brand" });

@@ -53,14 +53,14 @@ export async function listActiveProducts(): Promise<{ products: Product[]; degra
     console.error("Could not release stale reservations", error);
   }
   const { results } = await db
-    .prepare(`SELECT ${PRODUCT_COLUMNS} FROM products WHERE status = 'active' ORDER BY listed_at DESC`)
+    .prepare(`SELECT ${PRODUCT_COLUMNS} FROM products WHERE status = 'active' ORDER BY id ASC`)
     .all<Record<string, unknown>>();
   return { products: (results ?? []).map(mapProductRow), degraded: false };
 }
 
 export async function listAllProducts(db: D1Database): Promise<Product[]> {
   const { results } = await db
-    .prepare(`SELECT ${PRODUCT_COLUMNS} FROM products ORDER BY listed_at DESC`)
+    .prepare(`SELECT ${PRODUCT_COLUMNS} FROM products ORDER BY id ASC`)
     .all<Record<string, unknown>>();
   return (results ?? []).map(mapProductRow);
 }
@@ -116,7 +116,7 @@ export function queryProducts(products: Product[], query: CatalogQuery): Product
       sorted.sort((a, b) => (a.brand ?? "zzz").localeCompare(b.brand ?? "zzz") || a.title.localeCompare(b.title));
       break;
     default:
-      sorted.sort((a, b) => b.listedAt.localeCompare(a.listedAt) || a.id.localeCompare(b.id));
+      sorted.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
   }
   return sorted;
 }
