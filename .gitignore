@@ -1,0 +1,17 @@
+# dependencies and builds
+node_modules/
+.next/
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/
+next-env.d.ts
+AGENTS.md
+
+# raw source photography (kept for the media pipeline, not served)
+media-source/
+
+# local secrets (never commit)
+.dev.vars
+.env
+.env.*
+!.dev.vars.example

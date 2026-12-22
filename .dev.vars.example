@@ -1,0 +1,15 @@
+# Server-only secrets for `next dev` (wrangler reads .dev.vars locally).
+# Copy to .dev.vars (never commit it) or add the same names under Sites → Secrets.
+
+# Admin area (/admin). Without it, admin stays locked.
+ADMIN_PASSWORD=
+
+# Optional. Signs the admin session cookie; derived from ADMIN_PASSWORD when empty.
+ADMIN_SESSION_SECRET=
+
+# Paystack South Africa. Test keys start sk_test_, live keys sk_live_.
+# Without a valid key, checkout shows "Online payment is not open yet" and never fakes success.
+PAYSTACK_SECRET_KEY=
+
+# Public site origin, used for canonical URLs, sitemap and the Paystack callback.
+SITE_URL=https://atelier-rewear-d4943l.freebuff.site
