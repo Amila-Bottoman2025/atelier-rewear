@@ -21,7 +21,7 @@
     {
       "binding": "DB",
       "database_name": "atelier-rewear-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      "database_id": "e8728e21-8efc-4cc8-a5ba-79bb46275bbb"
     }
   ]
 }
