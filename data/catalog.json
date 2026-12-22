@@ -241,6 +241,7 @@
   "condition": "Like New",
   "conditionNote": "new with no tags and/or barely used with 0 flaws",
   "colour": [
+   "Navy",
    "Dark blue"
   ],
   "trade": null,
@@ -250,10 +251,8 @@
    "Cuffed hems and rear welt pockets",
    "Care label shown in photos: dry clean only, cool iron, do not bleach"
   ],
-  "confirm": [
-   "colour"
-  ],
-  "confirmNote": "The Yaga colour field says black; the description says dark blue.",
+  "confirm": [],
+  "confirmNote": null,
   "listedAt": "2026-12-01T05:01:06.083Z",
   "images": [
    "/media/products/cnamddtftgo/01",
@@ -263,7 +262,7 @@
    "/media/products/cnamddtftgo/05"
   ],
   "imageCount": 6,
-  "seoEligible": false,
+  "seoEligible": true,
   "verifiedAt": "2026-12-22"
  },
  {
@@ -388,7 +387,7 @@
   "department": "men",
   "category": "tshirts",
   "priceCents": 89900,
-  "size": "44",
+  "size": "48",
   "condition": "Like New",
   "conditionNote": "new with no tags and/or barely used with 0 flaws",
   "colour": [
@@ -401,10 +400,8 @@
    "Crew neck, short sleeves and an all-over ornamental pattern",
    "Stated in the description: made in Italy, 100% cotton"
   ],
-  "confirm": [
-   "size"
-  ],
-  "confirmNote": "The Yaga listing says size 44; the description says size 48.",
+  "confirm": [],
+  "confirmNote": null,
   "listedAt": "2026-11-14T09:13:43.338Z",
   "images": [
    "/media/products/17c3180t194/01",
@@ -414,7 +411,7 @@
    "/media/products/17c3180t194/05"
   ],
   "imageCount": 5,
-  "seoEligible": false,
+  "seoEligible": true,
   "verifiedAt": "2026-12-22"
  },
  {
@@ -540,7 +537,7 @@
   "department": "women",
   "category": "jackets",
   "priceCents": 75000,
-  "size": "42",
+  "size": "48",
   "condition": "Like New",
   "conditionNote": "new with no tags and/or barely used with 0 flaws",
   "colour": [
@@ -555,10 +552,8 @@
    "Structured cropped silhouette",
    "Brand name from the listing description; Yaga brand field says 'Other'"
   ],
-  "confirm": [
-   "size"
-  ],
-  "confirmNote": "The Yaga listing says size 42; the description says size 48.",
+  "confirm": [],
+  "confirmNote": null,
   "listedAt": "2026-11-08T08:59:27.960Z",
   "images": [
    "/media/products/doj1uqqprhk/01",
@@ -568,7 +563,7 @@
    "/media/products/doj1uqqprhk/05"
   ],
   "imageCount": 6,
-  "seoEligible": false,
+  "seoEligible": true,
   "verifiedAt": "2026-12-22"
  },
  {
@@ -615,7 +610,7 @@
   "sourceUrl": "https://www.yaga.co.za/atelier-rewear/product/eldjh0fkrgk",
   "slug": "red-leather-satchel-bag",
   "title": "Red leather satchel bag",
-  "brand": null,
+  "brand": "Ralph Lauren",
   "department": "women",
   "category": "bags",
   "priceCents": 280000,
@@ -632,10 +627,8 @@
    "Double top handles, top zip closure and detachable shoulder strap",
    "Branding is visible in the photos; authenticity is not independently verified"
   ],
-  "confirm": [
-   "brand"
-  ],
-  "confirmNote": "The Yaga brand field says Ralph Lauren; the description names Tory Burch and says authenticity is not independently verified.",
+  "confirm": [],
+  "confirmNote": null,
   "listedAt": "2026-11-07T08:21:16.266Z",
   "images": [
    "/media/products/eldjh0fkrgk/01",
@@ -645,7 +638,7 @@
    "/media/products/eldjh0fkrgk/05"
   ],
   "imageCount": 6,
-  "seoEligible": false,
+  "seoEligible": true,
   "verifiedAt": "2026-12-22"
  },
  {
@@ -734,7 +727,7 @@
   "department": "men",
   "category": "knitwear",
   "priceCents": 450000,
-  "size": "44",
+  "size": "EU 52",
   "condition": "Like New",
   "conditionNote": "new with no tags and/or barely used with 0 flaws",
   "colour": [
@@ -747,10 +740,8 @@
    "Leather-look front panels with vertical detailing",
    "Contrasting ribbed neckline, cuffs and hem"
   ],
-  "confirm": [
-   "size"
-  ],
-  "confirmNote": "The Yaga listing says size 44; the description says EU 52 / US 42 (about a Large).",
+  "confirm": [],
+  "confirmNote": null,
   "listedAt": "2026-11-02T06:44:01.498Z",
   "images": [
    "/media/products/i4knp79lakk/01",
@@ -759,7 +750,7 @@
    "/media/products/i4knp79lakk/04"
   ],
   "imageCount": 4,
-  "seoEligible": false,
+  "seoEligible": true,
   "verifiedAt": "2026-12-22"
  },
  {
@@ -785,10 +776,8 @@
    "Embroidered pony logo and button placket",
    "Described as Custom Slim Fit"
   ],
-  "confirm": [
-   "size"
-  ],
-  "confirmNote": "The Yaga listing says size XL; the description says XXL.",
+  "confirm": [],
+  "confirmNote": null,
   "listedAt": "2026-10-28T13:50:56.405Z",
   "images": [
    "/media/products/b3u9qi72rss/01",
@@ -798,7 +787,7 @@
    "/media/products/b3u9qi72rss/05"
   ],
   "imageCount": 5,
-  "seoEligible": false,
+  "seoEligible": true,
   "verifiedAt": "2026-12-22"
  },
  {
@@ -812,7 +801,7 @@
   "department": "men",
   "category": "polos",
   "priceCents": 95000,
-  "size": null,
+  "size": "XL",
   "condition": "Like New",
   "conditionNote": "new with no tags and/or barely used with 0 flaws",
   "colour": [
@@ -825,10 +814,8 @@
    "Black chest stripe with Ferrari branding",
    "White piping, yellow Ferrari shield and sleeve embroidery"
   ],
-  "confirm": [
-   "size"
-  ],
-  "confirmNote": "No size is listed on Yaga or in the description.",
+  "confirm": [],
+  "confirmNote": null,
   "listedAt": "2026-10-28T12:54:44.154Z",
   "images": [
    "/media/products/7h41m3opmg8/01",
@@ -838,7 +825,7 @@
    "/media/products/7h41m3opmg8/05"
   ],
   "imageCount": 6,
-  "seoEligible": false,
+  "seoEligible": true,
   "verifiedAt": "2026-12-22"
  },
  {
