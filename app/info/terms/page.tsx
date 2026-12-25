@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConfirmTag } from "@/components/confirm-tag";
 import { SITE } from "@/lib/config";
+import { tryGetReadyDb } from "@/lib/db";
+import { readDeliverySummary } from "@/lib/settings";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Terms of sale",
-  description: "Terms of sale for the Atelier Rewear storefront: orders, prices in ZAR, Paystack payments, delivery and returns.",
+  description: "Terms of sale for the ATELIER REWARE storefront: orders, prices in ZAR, Paystack payments, delivery and returns.",
   alternates: { canonical: "/info/terms" },
 };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const db = await tryGetReadyDb();
+  const deliverySentence = (await readDeliverySummary(db)).sentence;
+
   return (
     <div className="container">
       <article className="prose-page">
@@ -29,7 +35,7 @@ export default function TermsPage() {
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · Phone:{" "}
             <a href={`tel:${SITE.phones[0].replace(/\s+/g, "")}`}>{SITE.phones[0]}</a> /{" "}
             <a href={`tel:${SITE.phones[1].replace(/\s+/g, "")}`}>{SITE.phones[1]}</a>. Legal entity name, registration number and service
-            address: <ConfirmTag />
+            address is available on request.
           </p>
 
           <h2>2. Pieces and brand independence</h2>
@@ -55,14 +61,17 @@ export default function TermsPage() {
 
           <h2>5. Delivery</h2>
           <p>
-            Delivery is through Paxi, Pudo or Pargo pickup points. Rates, thresholds and timeframes are set out on the{" "}
-            <Link href="/info/shipping">shipping page</Link>; unconfirmed details are marked <ConfirmTag />.
+            Delivery is through Paxi, Pudo or Pargo pickup points. Direct orders ship within 24 to 48 hours, with a Friday 5pm cutoff.{" "}
+            {deliverySentence ? `${deliverySentence} ` : ""} 
+            Tracking is shared through the delivery method you choose. Timeframes and other details are set out on the{" "}
+            <Link href="/info/shipping">shipping page</Link>.
           </p>
 
           <h2>6. Returns and exchanges</h2>
           <p>
-            The returns policy is set out on the <Link href="/info/returns">returns page</Link>. Where it is still marked{" "}
-            <ConfirmTag />, contact us before buying if the policy matters to your decision.
+            Returns are not accepted. Exchanges are allowed within 2 days of receiving the item, and the buyer pays the return courier. All sale
+            items and bags are final sale. If a piece arrives defective or not as described and the fault is ours, a return is accepted with
+            proof of the fault. The full policy is on the <Link href="/info/returns">returns page</Link>.
           </p>
 
           <h2>7. Consumer rights and cooling-off period</h2>

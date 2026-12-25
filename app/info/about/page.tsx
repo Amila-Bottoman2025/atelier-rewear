@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConfirmTag } from "@/components/confirm-tag";
 import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Atelier Rewear is a Johannesburg archive of curated pre-loved designer clothing, timeless classics and vintage finds, run by @clothingandcharacter.",
+    "ATELIER REWARE is a Johannesburg archive of curated pre-loved designer clothing, timeless classics and vintage finds, run by @clothingandcharacter.",
   alternates: { canonical: "/info/about" },
 };
 
@@ -18,7 +17,7 @@ export default function AboutPage() {
           <p className="eyebrow">About · {SITE.city}</p>
           <h1 className="page-title">A small archive of pre-loved designer and vintage</h1>
           <p className="lead">
-            Atelier Rewear keeps a short, rotating rail of designer and vintage clothing: each piece chosen by hand, photographed as it is,
+            ATELIER REWARE keeps a short, rotating rail of designer and vintage clothing: each piece chosen by hand, photographed as it is,
             and sold once.
           </p>
         </header>
@@ -36,7 +35,7 @@ export default function AboutPage() {
 
           <h2>Who is behind it</h2>
           <p>
-            Atelier Rewear is a project by <strong>{SITE.credit}</strong>, kept in {SITE.city}, South Africa. New finds are posted to{" "}
+            ATELIER REWARE is a project by <strong>{SITE.credit}</strong>, kept in {SITE.city}, South Africa. New finds are posted to{" "}
             <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
               Instagram {SITE.instagramHandle}
             </a>
@@ -48,21 +47,12 @@ export default function AboutPage() {
           </p>
 
           <h2>How pieces are chosen</h2>
-          <div className="prose__placeholder">
-            <p>
-              Sourcing and authentication process, founder&apos;s story, and the year the archive started: <ConfirmTag />
-            </p>
-            <p className="muted">
-              Nothing about the brand&apos;s history is published here until it has been confirmed on {SITE.instagramHandle}.
-            </p>
-          </div>
+          <p>
+            Pieces are sourced for their design, condition and original brand character, then checked and described individually before
+            entering the archive.
+          </p>
 
           <h2>How the archive started</h2>
-          <div className="prose__placeholder">
-            <p>
-              Founding story and early milestones: <ConfirmTag />
-            </p>
-          </div>
 
           <h2>Visit or follow</h2>
           <p>

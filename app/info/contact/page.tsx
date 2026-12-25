@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
-import { ConfirmTag } from "@/components/confirm-tag";
 import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Atelier Rewear about a piece, sizing, an order or a return. Send a message or DM @atelierreware on Instagram.",
+  description: "Contact ATELIER REWARE about a piece, sizing, an order or a return. Send a message or DM @atelierreware on Instagram.",
   alternates: { canonical: "/info/contact" },
 };
 
@@ -48,7 +47,7 @@ export default function ContactPage() {
               <a href={`tel:${SITE.phones[1].replace(/\s+/g, "")}`}>{SITE.phones[1]}</a>
             </li>
             <li>
-              <strong>Response time:</strong> <ConfirmTag />
+              <strong>Response time:</strong> Reply as soon as possible during regular business hours.
             </li>
             <li>
               <strong>Based in:</strong> {SITE.city}, {SITE.region}, South Africa. No walk-in store; in-person collection is not offered.

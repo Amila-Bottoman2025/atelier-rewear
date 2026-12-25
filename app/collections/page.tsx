@@ -21,12 +21,12 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   if (params.department === "women" || params.department === "men") parts.push(params.department === "women" ? "Women" : "Men");
   if (params.category) parts.push(CATEGORIES.find((c) => c.id === params.category)?.label ?? "Pieces");
   const title = parts.join(" · ");
-  const description = "Shop every piece in the Atelier Rewear archive: curated pre-loved designer and vintage clothing, priced in South African rand and shipped from Johannesburg.";
+  const description = "Shop every piece in the ATELIER REWARE archive: curated pre-loved designer and vintage clothing, priced in South African rand and shipped from Johannesburg.";
   return {
     title,
     description,
     alternates: { canonical: "/collections" },
-    openGraph: { title: `${title} · Atelier Rewear`, description, url: "/collections" },
+    openGraph: { title: `${title} · ATELIER REWARE`, description, url: "/collections" },
     robots: { index: true, follow: true },
   };
 }
@@ -52,7 +52,7 @@ export default async function CollectionsPage({ searchParams }: { searchParams: 
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Atelier Rewear archive",
+    name: "ATELIER REWARE archive",
     numberOfItems: results.length,
     itemListElement: results
       .filter((p) => p.seoEligible)

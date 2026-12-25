@@ -64,12 +64,12 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
       <div className="form-grid form-grid--2">
         <label className="field">
           <span className="field__label">Flat delivery rate in rand</span>
-          <input className="input" inputMode="decimal" placeholder="e.g. 75" value={flatRate} onChange={(e) => setFlatRate(e.target.value)} />
-          <span className="field__hint">Leave blank while the rate is still [CONFIRM FROM IG].</span>
+          <input className="input" inputMode="decimal" placeholder="e.g. 65" value={flatRate} onChange={(e) => setFlatRate(e.target.value)} />
+          <span className="field__hint">Leave blank to remove the flat rate.</span>
         </label>
         <label className="field">
           <span className="field__label">Free-delivery threshold in rand</span>
-          <input className="input" inputMode="decimal" placeholder="e.g. 1500" value={threshold} onChange={(e) => setThreshold(e.target.value)} />
+          <input className="input" inputMode="decimal" placeholder="e.g. 2000" value={threshold} onChange={(e) => setThreshold(e.target.value)} />
           <span className="field__hint">Leave blank for no free-delivery offer.</span>
         </label>
       </div>

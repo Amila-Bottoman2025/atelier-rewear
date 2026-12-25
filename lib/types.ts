@@ -16,7 +16,7 @@ export interface Product {
   colour: string[];
   trade: string | null;
   details: string[];
-  /** Fields the source listings disagree on. Shown as [CONFIRM FROM IG] and kept out of structured data. */
+  /** Fields the source listings disagree on. Kept out of structured data. */
   confirm: string[];
   confirmNote: string | null;
   listedAt: string;

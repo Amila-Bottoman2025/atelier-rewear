@@ -1,6 +1,6 @@
-# Atelier Rewear storefront
+# ATELIER REWARE storefront
 
-Online storefront for **Atelier Rewear** (`@atelierreware`), a Johannesburg archive of curated pre-loved designer clothing, timeless classics and vintage finds.
+Online storefront for **ATELIER REWARE** (`@atelierreware`), a Johannesburg archive of curated pre-loved designer clothing, timeless classics and vintage finds.
 
 Built with Next.js 16.4.6 (App Router) on Cloudflare Workers through Freebuff Sites, with Cloudflare D1 for products, orders, newsletter, contact messages, settings and rate limits. Next.js is pinned to 16.4.6 because the Freebuff Sites adapter for OpenNext (1.20.12) builds a Worker that crashes on Next 16.5.x (`ReferenceError: e is not defined` in the bundled load-manifest code); see `docs/VERIFICATION.md`.
 
@@ -14,25 +14,26 @@ Nothing in the catalog was invented. On 22 December 2026 the 28 active listings 
 
 | Field | Source | Status |
 | --- | --- | --- |
-| Product names, brands, prices (ZAR), sizes, condition grades, colours, details, categories, listed dates | Yaga shop listings for Atelier Rewear | Verified 2026-12-22 |
-| Product photos (152 images, 3-6 per piece) | Yaga shop image CDN, downloaded once and stored locally under `public/media/products/` | Verified; never hotlinked |
+| Product names, brands, prices (ZAR), sizes, condition grades, colours, details, categories, listed dates | Yaga shop listings for ATELIER REWARE | Verified 2026-12-22 |
+| Product photos (154 locally stored photos, 2-6 per piece) | Local assets under `public/media/products/`, referenced by `data/catalog.json` | Stored locally; full parity with current Yaga listings still needs re-verification |
 | Instagram bio, display name, `@clothingandcharacter` credit, Yaga shop link | instagram.com/atelierreware | Verified 2026-12-22 |
 | "Usually ships in 24 hours", processing time 2 days, Paxi/Pudo/Pargo pickup enabled | Yaga shop profile and shipping settings | Verified 2026-12-22 |
-| Shipping rates, free-delivery threshold, pickup-point setup, dispatch turnaround on this store, returns policy, care policy, size chart, email address, response times, legal entity details | Not published by the brand | Shown as `[CONFIRM FROM IG]` placeholder slots |
+| Delivery rate (R65), free delivery from R2 000, dispatch in 24–48 hours with a Friday 5pm cutoff, tracking shared through the delivery method, returns and exchange policy, care policy, flat measurement method, numeric EU/UK size note | Owner, 24 December 2026 | Published on the Shipping, Returns, Sizing and Terms pages and product pages; rate and threshold are defaults in Admin → Settings |
+| Pickup-point choice after checkout, delivery timeframes, late/lost parcels, email address, response times, legal entity details | Not published by the brand | Omitted rather than shown as unfinished placeholder copy |
 | Instagram follower count, founding story, founder name, testimonials | Not used | Not shown |
 
-Six listings disagree with themselves on the Yaga shop (for example the listing size is 44 and the description says 48). Those fields are shown with a warning and `[CONFIRM FROM IG]`, the product page is `noindex`, the SKU is left out of Product JSON-LD and the sitemap, and admin flags it (`confirm`). Fix the value in Admin → Products (or in `data/catalog.json` + re-seed) to publish it as confirmed.
+Six listings disagree with themselves on the Yaga shop (for example the listing size is 44 and the description says 48). Those fields are shown with a warning, the product page is `noindex`, the SKU is left out of Product JSON-LD and the sitemap, and admin flags it (`confirm`). Fix the value in Admin → Products (or in `data/catalog.json` + re-seed) to publish it as confirmed.
 
 Titles are short, plain descriptions derived from the verified listing descriptions (Yaga has no title field). Prices follow the Yaga listing; the Instagram post for the Ralph Lauren coat showed R3,499 against R3,500 on Yaga, noted on the product page.
 
-Editable copy for the owner, with the exact questions to ask on Instagram, is in [`docs/CONFIRM-FROM-IG.md`](docs/CONFIRM-FROM-IG.md).
+For manually downloaded product photos, place optimized `NN-480.webp` and `NN-960.webp` variants in the product's existing `public/media/products/<source-slug>/` folder. Run `npm run photos:local` to preview catalog changes, or add `-- --write` to update `data/catalog.json` from every local `NN-480.webp` image found there.
 
 ## Features
 
 - **Home** (`/`): full-bleed hero with scrim, live archive facts strip, newest arrivals, category ledger, dark care/construction section, lookbook strip linking out to Instagram, newsletter form.
 - **Catalog** (`/collections`): department chips, category, size, sort (newest, price, brand), shareable query-string filters, live counts, empty state.
-- **Product** (`/products/[slug]`): responsive AVIF/WebP gallery, archive swing tag, size (one-of-one), stock status, fit note, care slot, delivery summary, provenance link, related pieces, per-route metadata and Product JSON-LD for confirmed SKUs only.
-- **Cart**: persistent slide-over drawer (also `/cart`), localStorage cart re-priced against live stock, quantity controls capped at one per one-of-one piece, subtotal in ZAR, order note, promo-code placeholder, free-delivery meter or `[CONFIRM FROM IG]` slot, sold-out removal notice.
+- **Product** (`/products/[slug]`): responsive local WebP gallery, archive swing tag, size (one-of-one), stock status, fit note, care slot, delivery summary, provenance link, related pieces, per-route metadata and Product JSON-LD for confirmed SKUs only.
+- **Cart**: persistent slide-over drawer (also `/cart`), localStorage cart re-priced against live stock, quantity controls capped at one per one-of-one piece, subtotal in ZAR, order note, promo-code placeholder, free-delivery meter, sold-out removal notice.
 - **Checkout** (`/checkout`): server-validated South African address and delivery form, 45-minute stock hold, Paystack hosted checkout in ZAR, server-side verification on callback and webhook, `/order/[reference]` status page. Never marks an order paid in the browser.
 - **Info pages**: About, Shipping & Delivery, Returns & Exchanges, Sizing Guide, Contact (rate-limited form), Privacy (POPIA), Terms of sale.
 - **Admin** (`/admin`, env-gated): password sign-in, product list, create draft, edit product/price/stock/status/confirm flags, orders with “mark shipped”/“cancel”, delivery rate and threshold settings.
@@ -97,7 +98,7 @@ The runtime (Cloudflare Workers + D1 + Web Crypto) handles HMAC and webhooks sec
 - Per-route metadata, canonical URLs, OpenGraph and Twitter cards, generated OG image, sitemap (`/sitemap.xml`), robots (`/robots.txt`, disallows admin/checkout/order/cart/api).
 - Organization JSON-LD with verified facts only (name, alternate name, Johannesburg, Instagram, Yaga).
 - Product JSON-LD and sitemap entries only for SKUs without unconfirmed fields (`seoEligible`); breadcrumbs on product pages.
-- `[CONFIRM FROM IG]` placeholders never appear in metadata, JSON-LD, sitemap or structured data.
+- Unverified placeholders never appear in metadata, JSON-LD, sitemap or structured data.
 
 ## Media pipeline
 

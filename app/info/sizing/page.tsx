@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConfirmTag } from "@/components/confirm-tag";
 import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Sizing guide",
   description:
-    "How sizes are listed at Atelier Rewear, how to measure a garment, and how to ask for measurements before buying a pre-loved piece.",
+    "How sizes are listed at ATELIER REWARE, how to measure a garment, and how to ask for measurements before buying a pre-loved piece.",
   alternates: { canonical: "/info/sizing" },
 };
 
@@ -27,47 +26,15 @@ export default function SizingPage() {
           <h2>How sizes are listed</h2>
           <ul>
             <li>Alpha sizes: XS, S, M, L, XL, 2XL.</li>
-            <li>Numeric sizes: for example 34, 42, 44 (European tailoring sizes used on the label).</li>
+            <li>
+              Numeric sizes: for example 34, 42, 44, 48, 52. Some are EU sizes and most are UK sizes. The garment tag tells you which sizing
+              it uses.
+            </li>
             <li>Bags are listed as one size; dimensions are confirmed on request.</li>
             <li>
-              If no size is listed, or the listing and description disagree, the product page shows a <ConfirmTag /> warning. Ask us before
-              you buy.
+              If no size is listed, or the listing and description disagree, ask us before you buy.
             </li>
           </ul>
-
-          <h2>Size chart</h2>
-          <div className="table-wrap">
-            <table className="spec-table">
-              <thead>
-                <tr>
-                  <th scope="col">Size</th>
-                  <th scope="col">Chest (cm)</th>
-                  <th scope="col">Waist (cm)</th>
-                  <th scope="col">Hips (cm)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {["XS", "S", "M", "L", "XL", "2XL"].map((size) => (
-                  <tr key={size}>
-                    <th scope="row">{size}</th>
-                    <td>
-                      <ConfirmTag />
-                    </td>
-                    <td>
-                      <ConfirmTag />
-                    </td>
-                    <td>
-                      <ConfirmTag />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="muted" style={{ fontSize: 14 }}>
-            The brand&apos;s body measurements have not been published yet. Garment measurements are the more reliable check for pre-loved
-            clothing, so ask for them for the exact piece you want.
-          </p>
 
           <h2>How to measure a garment you already own</h2>
           <ul>
@@ -87,7 +54,10 @@ export default function SizingPage() {
               <strong>Sleeve:</strong> from the shoulder seam to the cuff, or from the centre back of the collar to the cuff.
             </li>
           </ul>
-          <p>Compare those numbers with the measurements we send you for the piece you are considering.</p>
+          <p>
+            Compare those numbers with the measurements we send you for the piece you are considering. Measurements are taken flat: the
+            garment is laid on a surface and measured, not on the body.
+          </p>
 
           <h2>Ask for measurements</h2>
           <p>
@@ -96,7 +66,7 @@ export default function SizingPage() {
             <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
               {SITE.instagramHandle}
             </a>
-            . Response time: <ConfirmTag />
+            .
           </p>
         </div>
       </article>

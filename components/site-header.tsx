@@ -19,8 +19,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link href="/" className="wordmark" aria-label="Atelier Rewear home">
-          <span className="wordmark__name">Atelier Rewear</span>
+        <Link href="/" className="wordmark" aria-label="ATELIER REWARE home">
+          <span className="wordmark__name">ATELIER REWARE</span>
           <span className="wordmark__place">Johannesburg</span>
         </Link>
 
@@ -38,7 +38,7 @@ export function SiteHeader() {
             className="icon-btn"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Atelier Rewear on Instagram (${SITE.instagramHandle})`}
+            aria-label={`ATELIER REWARE on Instagram (${SITE.instagramHandle})`}
           >
             <Instagram size={18} strokeWidth={1.5} aria-hidden="true" />
           </a>

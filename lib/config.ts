@@ -1,6 +1,6 @@
 export const SITE = {
-  name: "Atelier Rewear",
-  displayName: "Ateliér Rewear",
+  name: "ATELIER REWARE",
+  displayName: "ATELIER REWARE",
   tagline: "Curated pre-loved designer and vintage, from Johannesburg",
   instagramHandle: "@atelierreware",
   instagramUrl: "https://www.instagram.com/atelierreware/",
@@ -78,7 +78,6 @@ export function deliveryLabel(id: string): string {
  * Clean stand-in for details the public listings do not state yet.
  * Never shown to search engines or put in structured data.
  */
-export const CONFIRM_LABEL = "[CONFIRM FROM IG]";
 
 export const INFO_PAGES = [
   { href: "/info/about", label: "About" },

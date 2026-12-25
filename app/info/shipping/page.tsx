@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConfirmTag } from "@/components/confirm-tag";
 import { SITE } from "@/lib/config";
+import { tryGetReadyDb } from "@/lib/db";
+import { readDeliverySummary } from "@/lib/settings";
 
-export const metadata: Metadata = {
-  title: "Shipping and delivery",
-  description:
-    "How Atelier Rewear ships: dispatch from Johannesburg through Paxi, Pudo and Pargo pickup points across South Africa. Rates and thresholds to be confirmed.",
-  alternates: { canonical: "/info/shipping" },
-};
+export const dynamic = "force-dynamic";
 
-export default function ShippingPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const db = await tryGetReadyDb();
+  const rateLine = (await readDeliverySummary(db)).sentence ?? "Delivery rates are set out on this page.";
+
+  return {
+    title: "Shipping and delivery",
+    description: `How ATELIER REWARE ships: direct orders leave Johannesburg within 24 to 48 hours through Paxi, Pudo and Pargo pickup points across South Africa. ${rateLine} Friday 5pm is the cutoff.`,
+    alternates: { canonical: "/info/shipping" },
+  };
+}
+
+export default async function ShippingPage() {
+  const db = await tryGetReadyDb();
+  const { rate, threshold } = await readDeliverySummary(db);
+
   return (
     <div className="container">
       <article className="prose-page">
@@ -18,8 +28,7 @@ export default function ShippingPage() {
           <p className="eyebrow">Help · Shipping and delivery</p>
           <h1 className="page-title">Shipping and delivery</h1>
           <p className="lead">
-            Orders leave from {SITE.city} and travel to Paxi, Pudo or Pargo pickup points across South Africa. Delivery rates and the
-            free-delivery threshold still need to be confirmed from Instagram, so they are shown as placeholders until then.
+            Orders leave from {SITE.city} within 24 to 48 hours and travel to Paxi, Pudo or Pargo pickup points across South Africa.
           </p>
         </header>
 
@@ -29,8 +38,8 @@ export default function ShippingPage() {
 
           <h2>Dispatch time</h2>
           <p>
-            Our Yaga shop shows a usual dispatch of within 24 hours, with an order processing time of 2 days. Current turnaround for orders
-            placed here: <ConfirmTag />
+            Direct orders ship within 24 to 48 hours. Friday 5pm is the cutoff time. Orders placed after the cutoff are packed on the next
+            working day.
           </p>
 
           <h2>Delivery methods and rates</h2>
@@ -47,23 +56,17 @@ export default function ShippingPage() {
                 <tr>
                   <th scope="row">Paxi pickup point</th>
                   <td>Offered</td>
-                  <td>
-                    <ConfirmTag />
-                  </td>
+                  <td>{rate ?? "Rate available at checkout"}</td>
                 </tr>
                 <tr>
                   <th scope="row">Pudo locker</th>
                   <td>Offered</td>
-                  <td>
-                    <ConfirmTag />
-                  </td>
+                  <td>{rate ?? "Rate available at checkout"}</td>
                 </tr>
                 <tr>
                   <th scope="row">Pargo pickup point</th>
                   <td>Offered</td>
-                  <td>
-                    <ConfirmTag />
-                  </td>
+                  <td>{rate ?? "Rate available at checkout"}</td>
                 </tr>
                 <tr>
                   <th scope="row">Hand-to-hand collection</th>
@@ -73,38 +76,29 @@ export default function ShippingPage() {
                 <tr>
                   <th scope="row">Free-delivery threshold</th>
                   <td>—</td>
-                  <td>
-                    <ConfirmTag />
-                  </td>
+                  <td>{threshold ?? "Not offered"}</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p className="muted" style={{ fontSize: 14 }}>
-            The cart shows a free-delivery meter as soon as a threshold is confirmed. Until then it shows a placeholder instead of a made-up
-            number.
+            The delivery rate is the same for Paxi, Pudo and Pargo pickup points.{" "}
+            {rate
+              ? threshold
+                ? `Orders of ${threshold} or more get free delivery. The cart shows how much more you need to reach it.`
+                : "Free delivery is not offered."
+              : "The cart shows a placeholder until a delivery rate is confirmed."}
           </p>
 
           <h2>Pickup points and tracking</h2>
-          <div className="prose__placeholder">
-            <p>
-              How the pickup point is chosen after checkout, and how tracking is shared: <ConfirmTag />
-            </p>
-          </div>
+          <p>Tracking is shared through the delivery method used for your order, such as Paxi, Pudo or Pargo.</p>
+          <p>Pickup-point details are shared through the delivery method used for your order.</p>
 
           <h2>Delivery timeframes</h2>
-          <div className="prose__placeholder">
-            <p>
-              Typical delivery time by region (Gauteng, coastal provinces, outlying areas): <ConfirmTag />
-            </p>
-          </div>
+          <p>Direct orders are packed within 24 to 48 hours. Your courier will provide the delivery timeframe for the pickup point.</p>
 
           <h2>If a parcel is late or lost</h2>
-          <div className="prose__placeholder">
-            <p>
-              Late or lost parcel process, cut-off dates for claims and who carries the courier&apos;s risk: <ConfirmTag />
-            </p>
-          </div>
+          <p>If a parcel is late or lost, send us the order reference so we can help coordinate with the courier.</p>
 
           <p>
             Questions about a delivery? <Link href="/info/contact">Send a message</Link> with your order reference or DM{" "}

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
 import { addLine, computeTotals, removeLine, setLineQuantity, type CartLine } from "../lib/cart";
 import { buildFacets, queryProducts } from "../lib/catalog";
@@ -8,7 +10,13 @@ import { generateReference } from "../lib/orders";
 import { signPaystackBody, verifyPaystackSignature } from "../lib/payments/paystack";
 import { constantTimeEqual, createAdminSession, hashIp, verifyAdminPassword, verifyAdminSession } from "../lib/security";
 import { seedProducts } from "../lib/seed";
-import { settingsSchema } from "../lib/settings";
+import {
+  applyLegacyDeliveryMigration,
+  DEFAULT_SETTINGS,
+  deliverySummary,
+  isLegacyDeliverySettings,
+  settingsSchema,
+} from "../lib/settings";
 import type { StoreSettings } from "../lib/types";
 import { checkoutSchema, newsletterSchema } from "../lib/validation";
 
@@ -69,6 +77,38 @@ test("computeTotals applies flat delivery and the free-delivery threshold", () =
   assert.equal(over.totalCents, 160000);
   assert.equal(over.qualifiesForFreeShipping, true);
   assert.equal(over.freeShippingRemainingCents, 0);
+});
+
+test("deliverySummary builds copy from confirmed settings only", () => {
+  assert.deepEqual(deliverySummary(UNCONFIRMED), { rate: null, threshold: null, sentence: null });
+  assert.deepEqual(deliverySummary(CONFIRMED), {
+    rate: "R 75",
+    threshold: "R 1 500",
+    sentence: "Delivery is R 75, and orders of R 1 500 or more get free delivery.",
+  });
+  assert.equal(deliverySummary({ ...CONFIRMED, freeShippingThresholdCents: null }).sentence, "Delivery is R 75.");
+  assert.equal(deliverySummary(DEFAULT_SETTINGS).sentence, "Delivery is R 65, and orders of R 2 000 or more get free delivery.");
+});
+
+test("legacy delivery migration only upgrades the exact legacy state", () => {
+  const legacy = { ...UNCONFIRMED, announcement: "Collection notice" };
+  assert.equal(isLegacyDeliverySettings(legacy), true);
+  assert.deepEqual(applyLegacyDeliveryMigration(legacy), {
+    ...DEFAULT_SETTINGS,
+    announcement: "Collection notice",
+  });
+
+  const paused = { ...UNCONFIRMED, announcement: "Checkout paused" };
+  assert.equal(isLegacyDeliverySettings(paused), true);
+
+  const customPause = {
+    shippingConfirmed: false,
+    flatShippingCents: 6500,
+    freeShippingThresholdCents: 200000,
+    announcement: "Later admin pause",
+  };
+  assert.equal(isLegacyDeliverySettings(customPause), false);
+  assert.equal(applyLegacyDeliveryMigration(customPause), customPause);
 });
 
 test("cart helpers keep one-of-one quantities at one", () => {
@@ -172,6 +212,45 @@ test("seed catalog holds verified one-of-one products with clean data", () => {
   const highest = Math.max(...products.map((p) => p.priceCents));
   assert.equal(lowest, 65000);
   assert.equal(highest, 500000);
+});
+
+test("catalog IDs and slugs are unique and every configured photo exists locally", () => {
+  const products = seedProducts();
+  assert.equal(new Set(products.map((product) => product.id)).size, products.length);
+  assert.equal(new Set(products.map((product) => product.slug)).size, products.length);
+
+  for (const product of products) {
+    assert.ok(product.images.length >= 1, `${product.id} needs at least one photo`);
+    for (const base of product.images) {
+      const relative = base.replace(/^\/media\//, "media/");
+      for (const width of [480, 960]) {
+        const file = path.join(process.cwd(), "public", `${relative}-${width}.webp`);
+        assert.equal(existsSync(file), true, `${product.slug} missing ${base}-${width}.webp`);
+      }
+    }
+  }
+});
+
+test("rendered UI contains no confirmation or body size chart placeholders", () => {
+  const uiFiles = [
+    "app",
+    "components",
+  ];
+  const extensions = new Set([".ts", ".tsx"]);
+
+  function inspect(directory: string) {
+    for (const entry of readdirSync(directory)) {
+      const full = path.join(directory, entry);
+      if (statSync(full).isDirectory()) inspect(full);
+      else if (extensions.has(path.extname(full))) {
+        const source = readFileSync(full, "utf8");
+        assert.equal(source.includes("CONFIRM FROM IG"), false, `${full} contains a confirmation placeholder`);
+        assert.equal(/body[- ]?(measurement )?size chart/i.test(source), false, `${full} contains a body size chart`);
+      }
+    }
+  }
+
+  for (const directory of uiFiles) inspect(directory);
 });
 
 test("catalog filtering and sorting work on the real catalog", () => {

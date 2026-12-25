@@ -46,8 +46,8 @@ export default async function AdminSettingsPage() {
         </h2>
         <ul className="detail-list">
           <li>Paystack secret key: {paystack ? "connected" : "not connected (set PAYSTACK_SECRET_KEY as a site secret)"}</li>
-          <li>Delivery rate: {settings.shippingConfirmed && settings.flatShippingCents !== null ? "confirmed" : "not confirmed yet [CONFIRM FROM IG]"}</li>
-          <li>Free-delivery threshold: {settings.freeShippingThresholdCents !== null ? "set" : "not set [CONFIRM FROM IG]"}</li>
+          <li>Delivery rate: {settings.shippingConfirmed && settings.flatShippingCents !== null ? "confirmed" : "not confirmed yet"}</li>
+          <li>Free-delivery threshold: {settings.freeShippingThresholdCents !== null ? "set" : "not set"}</li>
         </ul>
         <p className="muted" style={{ fontSize: 14 }}>
           Online payment opens only when Paystack is connected and a delivery rate is confirmed below. Until then, checkout shows a clear notice and directs shoppers to Instagram or Yaga. Nothing is ever marked paid on the client.

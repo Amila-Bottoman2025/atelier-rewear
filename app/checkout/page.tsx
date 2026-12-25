@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Complete your Atelier Rewear order. Payments in South African rand through Paystack.",
+  description: "Complete your ATELIER REWARE order. Payments in South African rand through Paystack.",
   robots: { index: false, follow: false },
 };
 

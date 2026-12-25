@@ -30,7 +30,7 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const HOME_TITLE = "Atelier Rewear · Pre-loved designer and vintage, Johannesburg";
+const HOME_TITLE = "ATELIER REWARE · Pre-loved designer and vintage, Johannesburg";
 const HOME_DESCRIPTION =
   "Curated pre-loved designer clothing, timeless classics and vintage finds from Johannesburg. One-of-one pieces, photographed and graded, shipped across South Africa.";
 
@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await getSiteUrl();
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: HOME_TITLE, template: "%s · Atelier Rewear" },
+    title: { default: HOME_TITLE, template: `%s · ${SITE.name}` },
     description: HOME_DESCRIPTION,
     applicationName: SITE.name,
     authors: [{ name: SITE.name, url: SITE.instagramUrl }],
@@ -50,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_ZA",
       title: HOME_TITLE,
       description: HOME_DESCRIPTION,
-      images: [{ url: "/media/og/og-default.jpg", width: 1200, height: 630, alt: "Rust-orange leather jacket from the Atelier Rewear archive on a patterned rug" }],
+      images: [{ url: "/media/og/og-default.jpg", width: 1200, height: 630, alt: "Rust-orange leather jacket from the ATELIER REWARE archive on a patterned rug" }],
     },
     twitter: {
       card: "summary_large_image",

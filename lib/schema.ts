@@ -85,6 +85,10 @@ export const SCHEMA_STATEMENTS: string[] = [
     value TEXT NOT NULL,
     updated_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS migrations (
+    id TEXT PRIMARY KEY,
+    applied_at TEXT NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS rate_limits (
     bucket TEXT NOT NULL,
     subject TEXT NOT NULL,
