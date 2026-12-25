@@ -26,7 +26,7 @@ interface SeedInput {
   verifiedAt: string | null;
 }
 
-/** Verified products from the Atelier Rewear Yaga shop, snapshot 2026-12-22. */
+/** Verified products from the ATELIER REWARE Yaga shop, snapshot 2026-12-22. */
 export function seedProducts(): Product[] {
   const now = "2026-12-22T00:00:00.000Z";
   return (catalog as unknown as SeedInput[]).map((p) => ({

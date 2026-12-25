@@ -13,7 +13,7 @@ export function AdminHeader({ current }: { current: string }) {
     <>
       <div className="row-wrap" style={{ justifyContent: "space-between", marginBottom: 8 }}>
         <div>
-          <p className="eyebrow">Atelier Rewear · Store admin</p>
+          <p className="eyebrow">ATELIER REWARE · Store admin</p>
           <h1 className="page-title" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
             {LINKS.find((link) => link.href === current)?.label ?? "Admin"}
           </h1>

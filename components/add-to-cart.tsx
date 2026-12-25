@@ -1,7 +1,6 @@
 "use client";
 
 import { formatZAR } from "@/lib/money";
-import { ConfirmTag } from "./confirm-tag";
 import { useCart } from "./cart-provider";
 
 export interface AddToCartProduct {
@@ -44,9 +43,7 @@ export function AddToCart({ product }: { product: AddToCartProduct }) {
           <p className="stock-line">One size</p>
         ) : product.sizePending ? (
           <div className="notice notice--warn">
-            <span>
-              Size to be confirmed before purchase. <ConfirmTag />
-            </span>
+            <span>Size details are available from the seller before purchase.</span>
           </div>
         ) : (
           <div className="size-options" role="group" aria-label="Size">

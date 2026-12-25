@@ -8,7 +8,7 @@ import { useCart } from "./cart-provider";
 import { ProductImage } from "./product-image";
 
 export function CartDrawer() {
-  const { lines, totals, settings, isOpen, notice, note, closeCart, setQuantity, removeItem, setNote, dismissNotice } = useCart();
+  const { lines, totals, isOpen, notice, note, closeCart, setQuantity, removeItem, setNote, dismissNotice } = useCart();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [promoInput, setPromoInput] = useState("");
@@ -113,12 +113,7 @@ export function CartDrawer() {
                     </div>
                   </>
                 ) : (
-                  <p>
-                    Free-delivery threshold{" "}
-                    <span className="confirm" title="The free-delivery threshold still needs to be confirmed">
-                      [CONFIRM FROM IG]
-                    </span>
-                  </p>
+                  <p>Free-delivery threshold is available at checkout.</p>
                 )}
               </div>
 
@@ -127,7 +122,7 @@ export function CartDrawer() {
                   <li key={line.productId} className="cart-line">
                     <div className="cart-line__media">
                       {line.image ? (
-                        <ProductImage base={line.image} alt={`${line.brand ? `${line.brand} ` : ""}${line.title}`} sizes="84px" widths={[480]} />
+                        <ProductImage base={line.image} alt={`${line.brand ? `${line.brand} ` : ""}${line.title}`} sizes="84px" widths={[480]} hideOnError />
                       ) : null}
                     </div>
                     <div className="cart-line__body">
@@ -210,7 +205,7 @@ export function CartDrawer() {
                       onClick={() =>
                         setPromoMessage(
                           promoInput.trim()
-                            ? "Promo codes are not set up yet. [CONFIRM FROM IG]"
+                                ? "Promo codes are not set up yet."
                             : "Enter a code first, or leave it blank.",
                         )
                       }
@@ -241,9 +236,6 @@ export function CartDrawer() {
                 : totals.shippingCents === 0
                   ? "Delivery: free on this order."
                   : `Delivery: ${formatZAR(totals.shippingCents)}.`}{" "}
-              {settings.shippingConfirmed ? null : (
-                <span className="confirm">[CONFIRM FROM IG]</span>
-              )}
             </p>
             <Link href="/checkout" className="btn btn-primary btn-block" onClick={closeCart}>
               Checkout

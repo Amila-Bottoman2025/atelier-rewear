@@ -116,7 +116,7 @@ export default async function OrderPage({ params }: { params: Promise<{ referenc
             {order.items.map((item) => (
               <li key={item.productId} className="summary__line">
                 <div className="summary__line-media">
-                  {item.image ? <ProductImage base={item.image} alt="" sizes="56px" widths={[480]} /> : null}
+                  {item.image ? <ProductImage base={item.image} alt="" sizes="56px" widths={[480]} hideOnError /> : null}
                 </div>
                 <div>
                   <p className="summary__line-title">{item.title}</p>

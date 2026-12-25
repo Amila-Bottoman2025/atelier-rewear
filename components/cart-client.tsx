@@ -44,7 +44,7 @@ export function CartClient() {
           {lines.map((line) => (
             <li key={line.productId} className="cart-line" style={{ gridTemplateColumns: "112px minmax(0, 1fr)" }}>
               <div className="cart-line__media">
-                {line.image ? <ProductImage base={line.image} alt={`${line.brand ? `${line.brand} ` : ""}${line.title}`} sizes="112px" widths={[480]} /> : null}
+                {line.image ? <ProductImage base={line.image} alt={`${line.brand ? `${line.brand} ` : ""}${line.title}`} sizes="112px" widths={[480]} hideOnError /> : null}
               </div>
               <div className="cart-line__body">
                 <p className="card__ticket">
@@ -93,9 +93,7 @@ export function CartClient() {
           <span>Delivery</span>
           <span className="tabular">
             {totals.shippingCents === null ? (
-              <>
-                To confirm <span className="confirm">[CONFIRM FROM IG]</span>
-              </>
+              "Delivery available at checkout"
             ) : totals.shippingCents === 0 ? (
               "Free"
             ) : (
@@ -111,7 +109,7 @@ export function CartClient() {
           </p>
         ) : (
           <p className="form-note">
-            Free-delivery threshold: <span className="confirm">[CONFIRM FROM IG]</span>
+            Free-delivery threshold is available at checkout.
           </p>
         )}
         <Link href="/checkout" className="btn btn-primary btn-block">

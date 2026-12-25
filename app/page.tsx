@@ -40,8 +40,9 @@ export default async function HomePage() {
             base="/media/products/bpdr010lkk4/01"
             alt="Rust-orange leather jacket laid out on a cream and oxblood patterned wool rug among vinyl records and a record player"
             sizes="100vw"
-            widths={[960, 1440]}
+            widths={[480, 960]}
             priority
+            hideOnError
           />
         </div>
         <div className="hero__scrim" aria-hidden="true" />
@@ -52,7 +53,7 @@ export default async function HomePage() {
               Pre-loved designer, chosen <em>one piece at a time</em>.
             </h1>
             <p className="hero__text">
-              Atelier Rewear keeps a small, moving archive of designer and vintage clothing. Every piece is photographed, graded and
+              ATELIER REWARE keeps a small, moving archive of designer and vintage clothing. Every piece is photographed, graded and
               sold once.
             </p>
             <div className="hero__actions">
@@ -126,6 +127,7 @@ export default async function HomePage() {
                         alt={`${product.brand ?? ""} ${product.title}`.trim()}
                         sizes="104px"
                         widths={[480]}
+                        hideOnError
                       />
                     ) : null}
                   </div>
@@ -201,6 +203,10 @@ export default async function HomePage() {
                 details that matter: fit, finish, labels and wear.
               </p>
               <p className="care__text">
+                Every piece is washed and steamed before it is sent. Care advice is usually on the inner tag: follow the care label inside the
+                garment.
+              </p>
+              <p className="care__text">
                 Grades used on the archive: {grades.join(", ")}. Where the source listing or the garment label states a fibre or care
                 instruction, it is shown on the product page exactly as written.
               </p>
@@ -230,10 +236,9 @@ export default async function HomePage() {
                 </span>
               </li>
               <li className="care-list__item">
-                <span className="care-list__key">Care policy</span>
+                <span className="care-list__key">Care</span>
                 <span className="care-list__val">
-                  Item-by-item care guidance and the full garment-care policy:{" "}
-                  <span className="confirm confirm-dark">[CONFIRM FROM IG]</span>
+                  All pieces are washed and steamed before shipping. Care advice is usually on the inner tag.
                 </span>
               </li>
             </ul>
@@ -266,9 +271,10 @@ export default async function HomePage() {
                   <Link href={`/products/${product.slug}`} className="lookbook__item">
                     <ProductImage
                       base={product.images[0]}
-                      alt={`${product.brand ? `${product.brand} ` : ""}${product.title} from the Atelier Rewear lookbook`}
+                      alt={`${product.brand ? `${product.brand} ` : ""}${product.title} from the ATELIER REWARE lookbook`}
                       sizes="(min-width: 1100px) 19vw, (min-width: 720px) 31vw, 68vw"
                       widths={[480, 960]}
+                      hideOnError
                     />
                     <span className="lookbook__tag">{product.id}</span>
                   </Link>

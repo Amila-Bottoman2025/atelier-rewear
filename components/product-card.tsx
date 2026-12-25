@@ -23,13 +23,20 @@ export function ProductCard({ product, priority = false }: { product: Product; p
       <Link href={`/products/${product.slug}`} className="card__media" tabIndex={-1} aria-hidden="true">
         {primary ? (
           <>
-            <ProductImage base={primary} alt={altFor(product, 0)} sizes="(min-width: 1100px) 23vw, (min-width: 720px) 31vw, 48vw" priority={priority} />
+            <ProductImage
+              base={primary}
+              alt={altFor(product, 0)}
+              sizes="(min-width: 1100px) 23vw, (min-width: 720px) 31vw, 48vw"
+              priority={priority}
+              hideOnError
+            />
             {secondary ? (
               <ProductImage
                 base={secondary}
                 alt=""
                 sizes="(min-width: 1100px) 23vw, (min-width: 720px) 31vw, 48vw"
                 className="card__img--alt"
+                hideOnError
               />
             ) : null}
           </>

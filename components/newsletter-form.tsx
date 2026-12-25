@@ -74,7 +74,7 @@ export function NewsletterForm({ source = "home" }: { source?: "home" | "footer"
       <label className="checkbox-line" style={{ marginTop: 10 }}>
         <input type="checkbox" name="consent" checked={consent} onChange={(event) => setConsent(event.target.checked)} required />
         <span>
-          I agree to receive new-arrival emails from Atelier Rewear and have read the{" "}
+          I agree to receive new-arrival emails from ATELIER REWARE and have read the{" "}
           <a href="/info/privacy" className="link-underline">
             privacy notice
           </a>

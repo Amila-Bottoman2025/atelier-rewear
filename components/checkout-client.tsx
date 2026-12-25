@@ -259,8 +259,8 @@ export function CheckoutClient({ settings, paymentsReady, shippingReady }: Props
               ))}
             </div>
             <p className="form-note">
-              Pickup-point delivery, as offered on the Atelier Rewear Yaga shop.{" "}
-              {shippingReady ? null : <span className="confirm">[CONFIRM FROM IG]</span>}
+              Pickup-point delivery, as offered on the ATELIER REWARE Yaga shop.{" "}
+              {shippingReady ? null : "Delivery details are not ready yet."}
             </p>
           </div>
 
@@ -268,7 +268,7 @@ export function CheckoutClient({ settings, paymentsReady, shippingReady }: Props
             <h2 className="form-section__title">Order note</h2>
             <label className="field">
               <span className="field__label">
-                Note for Atelier Rewear <span className="field__hint">Optional</span>
+                Note for ATELIER REWARE <span className="field__hint">Optional</span>
               </span>
               <textarea
                 className="textarea"
@@ -307,7 +307,7 @@ export function CheckoutClient({ settings, paymentsReady, shippingReady }: Props
               {sending ? "Opening secure payment…" : ready ? `Pay ${totals.totalCents !== null ? formatZAR(totals.totalCents) : formatZAR(totals.subtotalCents)} with Paystack` : "Pay online is not open yet"}
             </button>
             <p className="form-note">
-              Payments are processed on Paystack&apos;s secure page in South African rand (ZAR). Atelier Rewear never sees your card details. Your order is only marked paid after Paystack confirms the payment on the server.
+              Payments are processed on Paystack&apos;s secure page in South African rand (ZAR). ATELIER REWARE never sees your card details. Your order is only marked paid after Paystack confirms the payment on the server.
             </p>
           </div>
         </form>
@@ -318,7 +318,7 @@ export function CheckoutClient({ settings, paymentsReady, shippingReady }: Props
             {lines.map((line) => (
               <li key={line.productId} className="summary__line">
                 <div className="summary__line-media">
-                  {line.image ? <ProductImage base={line.image} alt="" sizes="56px" widths={[480]} /> : null}
+                  {line.image ? <ProductImage base={line.image} alt="" sizes="56px" widths={[480]} hideOnError /> : null}
                 </div>
                 <div>
                   <p className="summary__line-title">{line.title}</p>
@@ -338,9 +338,7 @@ export function CheckoutClient({ settings, paymentsReady, shippingReady }: Props
             <span>Delivery</span>
             <span className="tabular">
               {totals.shippingCents === null ? (
-                <>
-                  To confirm <span className="confirm">[CONFIRM FROM IG]</span>
-                </>
+                "Delivery available at checkout"
               ) : totals.shippingCents === 0 ? (
                 "Free"
               ) : (
@@ -361,7 +359,7 @@ export function CheckoutClient({ settings, paymentsReady, shippingReady }: Props
               </p>
               <ul>
                 <li>Paystack {paymentsReady ? "connected" : "not connected yet"}</li>
-                <li>Delivery rate {shippingReady ? "confirmed" : "not confirmed yet [CONFIRM FROM IG]"}</li>
+                <li>Delivery rate {shippingReady ? "confirmed" : "not confirmed yet"}</li>
               </ul>
               <p>
                 To buy this piece now, send a DM to{" "}

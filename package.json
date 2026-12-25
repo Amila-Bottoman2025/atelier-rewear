@@ -10,6 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
+    "photos:local": "node scripts/sync-local-product-photos.mjs",
+    "photos:sync": "node scripts/sync-yaga-photos.mjs",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare preview"
   },

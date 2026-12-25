@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
-import { ConfirmTag } from "@/components/confirm-tag";
 import { Gallery } from "@/components/gallery";
 import { ProductCard } from "@/components/product-card";
 import { getProductBySlug, listActiveProducts } from "@/lib/catalog";
 import { categoryLabel, SITE } from "@/lib/config";
+import { tryGetReadyDb } from "@/lib/db";
 import { getSiteUrl } from "@/lib/env";
 import { formatZAR } from "@/lib/money";
+import { readDeliverySummary } from "@/lib/settings";
 import type { Product } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -67,7 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     `, ${product.condition.toLowerCase()} condition`,
     `. ${formatZAR(product.priceCents)}.`,
   ];
-  const description = `${summaryBits.join("")} Curated pre-loved piece from Atelier Rewear, Johannesburg. One of one.`;
+  const description = `${summaryBits.join("")} Curated pre-loved piece from ATELIER REWARE, Johannesburg. One of one.`;
   const image = product.images[0] ? `${product.images[0]}-960.webp` : "/media/og/og-default.jpg";
   const title = displayName(product);
 
@@ -77,12 +78,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       type: "website",
-      title: `${title} · Atelier Rewear`,
+      title: `${title} · ATELIER REWARE`,
       description,
       url: `/products/${product.slug}`,
-      images: [{ url: image, width: 960, height: 1280, alt: `${title} from Atelier Rewear` }],
+      images: [{ url: image, width: 960, height: 1280, alt: `${title} from ATELIER REWARE` }],
     },
-    twitter: { card: "summary_large_image", title: `${title} · Atelier Rewear`, description, images: [image] },
+    twitter: { card: "summary_large_image", title: `${title} · ATELIER REWARE`, description, images: [image] },
     // Unconfirmed listings stay out of the index until the details are checked.
     robots: product.seoEligible ? { index: true, follow: true } : { index: false, follow: true },
   };
@@ -99,11 +100,12 @@ export default async function ProductPage({ params }: PageProps) {
     .slice(0, 4);
 
   const siteUrl = await getSiteUrl();
+  const db = await tryGetReadyDb();
+  const deliverySentence = (await readDeliverySummary(db)).sentence;
   const sizePending = product.confirm.includes("size") || (!product.size && product.category !== "bags");
   const brandPending = product.confirm.includes("brand") || !product.brand;
-  const colourPending = product.confirm.includes("colour");
   const fitNote = hasVerifiedFit(product);
-  const imageAlt = `${displayName(product)} by Atelier Rewear`;
+  const imageAlt = `${displayName(product)} by ATELIER REWARE`;
 
   const breadcrumbs = {
     "@context": "https://schema.org",
@@ -135,7 +137,7 @@ export default async function ProductPage({ params }: PageProps) {
       </nav>
 
       <article className="pdp">
-        <Gallery images={product.images} altBase={imageAlt} />
+        <Gallery key={product.id} images={product.images} altBase={imageAlt} />
 
         <div className="pdp-info">
           <div className="pdp-head">
@@ -147,7 +149,7 @@ export default async function ProductPage({ params }: PageProps) {
             <span className="pdp-brand">
               {brandPending ? (
                 <>
-                  Brand to confirm <ConfirmTag />
+                  Brand details available on request
                 </>
               ) : (
                 product.brand
@@ -173,7 +175,7 @@ export default async function ProductPage({ params }: PageProps) {
           />
 
           <dl className="tag" aria-label="Archive tag">
-            <span className="tag__code">{product.id} · Atelier Rewear archive</span>
+            <span className="tag__code">{product.id} · ATELIER REWARE archive</span>
             <div className="tag__cell">
               <dt className="tag__key">Brand</dt>
               <dd className="tag__val">{brandPending ? "To confirm" : product.brand}</dd>
@@ -196,7 +198,7 @@ export default async function ProductPage({ params }: PageProps) {
             <div className="notice notice--warn" role="note">
               <strong style={{ fontWeight: 600 }}>Detail to confirm before you buy</strong>
               <span>
-                {product.confirmNote} <ConfirmTag />
+                {product.confirmNote}
               </span>
             </div>
           ) : null}
@@ -219,7 +221,7 @@ export default async function ProductPage({ params }: PageProps) {
               </p>
               {product.colour.length > 0 ? (
                 <p className="muted" style={{ fontSize: 14 }}>
-                  Colour as listed: {product.colour.join(", ")} {colourPending ? <ConfirmTag /> : null}
+                  Colour as listed: {product.colour.join(", ")}
                 </p>
               ) : null}
             </div>
@@ -228,8 +230,8 @@ export default async function ProductPage({ params }: PageProps) {
               <h2 className="pdp-block__title">Fit and measurements</h2>
               {fitNote ? <p>{fitNote}.</p> : null}
               <p>
-                Measurements are confirmed by message before you buy.{" "}
-                {product.category === "bags" ? "Dimensions" : "Chest, length and waist"} <ConfirmTag />
+                Measurements are taken flat: the garment is laid on a surface and measured, not on the body. Message us before you buy for{" "}
+                {product.category === "bags" ? "the dimensions" : "chest, length and waist"}.
               </p>
               <p className="muted" style={{ fontSize: 14 }}>
                 Read the{" "}
@@ -247,15 +249,15 @@ export default async function ProductPage({ params }: PageProps) {
             <div className="pdp-block">
               <h2 className="pdp-block__title">Care</h2>
               <p>
-                Follow the care label inside the garment. Item-specific care instructions: <ConfirmTag />
+                Washed and steamed before it is sent. Care advice is usually on the inner tag: follow the care label inside the garment.
               </p>
             </div>
 
             <div className="pdp-block">
               <h2 className="pdp-block__title">Delivery and returns</h2>
               <p>
-                Ships from {SITE.city} through Paxi, Pudo or Pargo pickup points. Delivery rates and the free-delivery threshold:{" "}
-                <ConfirmTag />
+                Ships from {SITE.city} through Paxi, Pudo or Pargo pickup points.{" "}
+                {deliverySentence ?? "Delivery rates are available at checkout."}
               </p>
               <p className="muted" style={{ fontSize: 14 }}>
                 <Link href="/info/shipping" className="link-underline">
@@ -271,7 +273,7 @@ export default async function ProductPage({ params }: PageProps) {
             <div className="pdp-block">
               <h2 className="pdp-block__title">Provenance</h2>
               <p className="muted" style={{ fontSize: 14 }}>
-                Listed on the Atelier Rewear Yaga shop, checked {listedDate(product.verifiedAt ?? product.listedAt)}.
+                Listed on the ATELIER REWARE Yaga shop, checked {listedDate(product.verifiedAt ?? product.listedAt)}.
                 {product.sourceUrl ? (
                   <>
                     {" "}

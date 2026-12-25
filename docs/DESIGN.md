@@ -4,7 +4,7 @@ Notes for the anti-slop pass, following `unslop` by Damir Sokolovsky ([@heydamir
 
 ## The world
 
-Atelier Rewear's own photographs are flat-lays on a cream wool rug with oxblood dye, walnut furniture, brass fittings, vinyl records and record players, plus some flag-backdrop studio shots. The site borrows that world: warm paper, dark ink, oxblood as a single accent drawn from the rug, brass only as a hover tone.
+ATELIER REWARE's own photographs are flat-lays on a cream wool rug with oxblood dye, walnut furniture, brass fittings, vinyl records and record players, plus some flag-backdrop studio shots. The site borrows that world: warm paper, dark ink, oxblood as a single accent drawn from the rug, brass only as a hover tone.
 
 ## Five-line brief
 
@@ -33,7 +33,7 @@ Atelier Rewear's own photographs are flat-lays on a cream wool rug with oxblood 
 
 - British/South African English (“colour”, “organise”, “rand”).
 - Plain sentences, no exclamation marks, no “elevate”, “curated for the modern”, “unlock”, “discover the perfect”.
-- Real verified facts only. Where a fact is missing: `[CONFIRM FROM IG]` in a small mono tag. No lorem ipsum, no invented testimonials, no fake review stars, no made-up “was” prices or countdown timers.
+- Real verified facts only. Omit or ask for missing facts rather than displaying unfinished placeholder copy. No lorem ipsum, no invented testimonials, no fake review stars, no made-up “was” prices or countdown timers.
 
 ## Layout and motion
 

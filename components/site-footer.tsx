@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__brand">
-            <p className="site-footer__name">Atelier Rewear</p>
+            <p className="site-footer__name">ATELIER REWARE</p>
             <p className="site-footer__blurb">
               Curated pre-loved designer, timeless classics and vintage finds. Kept in {SITE.city}, shipped across South Africa.
             </p>

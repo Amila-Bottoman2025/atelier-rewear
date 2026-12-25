@@ -4,7 +4,7 @@ import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Cookie policy",
-  description: "How Atelier Rewear uses cookies and browser local storage: strictly necessary storage only, no advertising or tracking cookies.",
+  description: "How ATELIER REWARE uses cookies and browser local storage: strictly necessary storage only, no advertising or tracking cookies.",
   alternates: { canonical: "/info/cookies" },
 };
 
@@ -16,7 +16,7 @@ export default function CookiesPage() {
           <p className="eyebrow">Legal · Cookies</p>
           <h1 className="page-title">Cookie policy</h1>
           <p className="lead">
-            Atelier Rewear keeps browser storage minimal. This page explains what cookies and local storage this storefront uses, why they
+            ATELIER REWARE keeps browser storage minimal. This page explains what cookies and local storage this storefront uses, why they
             are needed, and your choices.
           </p>
         </header>

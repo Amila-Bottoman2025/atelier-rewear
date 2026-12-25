@@ -26,7 +26,7 @@ Unit tests cover: ZAR formatting and parsing, cart totals with unconfirmed and c
 | `/robots.txt` | disallows /admin, /checkout, /order, /cart, /api |
 | Confirmed product page | `index, follow`, one Product JSON-LD block |
 | Flagged product page (AW-011) | `noindex, follow`, no Product JSON-LD |
-| Product title | `Desigual face-knit sweater · Atelier Rewear` (no doubled brand) |
+| Product title | `Desigual face-knit sweater · ATELIER REWARE` (no doubled brand) |
 | Security headers | CSP, HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP on API and page responses |
 | `POST /api/newsletter` without Origin | 403 Cross-origin request blocked |
 | `POST /api/newsletter` with Origin, valid email | 200 and stored in D1 |

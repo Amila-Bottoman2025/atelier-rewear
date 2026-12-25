@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { parseJsonArray } from "./db";
 import type { D1Database } from "./d1";
+import { formatZAR } from "./money";
 import { DEFAULT_SETTINGS } from "./store-defaults";
 import type { StoreSettings } from "./types";
 
@@ -24,6 +25,11 @@ export async function readSettings(db: D1Database): Promise<StoreSettings> {
   }
 }
 
+export async function readDeliverySummary(db: D1Database | null): Promise<DeliverySummary> {
+  const settings = db ? await readSettings(db) : DEFAULT_SETTINGS;
+  return deliverySummary(settings);
+}
+
 export async function writeSettings(db: D1Database, settings: StoreSettings): Promise<void> {
   await db
     .prepare(
@@ -37,6 +43,42 @@ export async function writeSettings(db: D1Database, settings: StoreSettings): Pr
 /** True when the store has everything it needs to charge a card online. */
 export function shippingIsChargeable(settings: StoreSettings): boolean {
   return settings.shippingConfirmed && settings.flatShippingCents !== null;
+}
+
+export interface DeliverySummary {
+  rate: string | null;
+  threshold: string | null;
+  sentence: string | null;
+}
+
+export function isLegacyDeliverySettings(settings: StoreSettings): boolean {
+  return (
+    !settings.shippingConfirmed &&
+    settings.flatShippingCents === null &&
+    settings.freeShippingThresholdCents === null
+  );
+}
+
+export function applyLegacyDeliveryMigration(settings: StoreSettings): StoreSettings {
+  if (!isLegacyDeliverySettings(settings)) return settings;
+  return { ...DEFAULT_SETTINGS, announcement: settings.announcement };
+}
+
+/**
+ * Customer-facing delivery copy built from confirmed settings. All values are
+ * null while delivery is unconfirmed, so pages show a placeholder instead.
+ */
+export function deliverySummary(settings: StoreSettings): DeliverySummary {
+  const confirmed = shippingIsChargeable(settings);
+  const rate = confirmed && settings.flatShippingCents !== null ? formatZAR(settings.flatShippingCents) : null;
+  const threshold =
+    confirmed && settings.freeShippingThresholdCents !== null ? formatZAR(settings.freeShippingThresholdCents) : null;
+  const sentence = rate
+    ? threshold
+      ? `Delivery is ${rate}, and orders of ${threshold} or more get free delivery.`
+      : `Delivery is ${rate}.`
+    : null;
+  return { rate, threshold, sentence };
 }
 
 export { parseJsonArray };

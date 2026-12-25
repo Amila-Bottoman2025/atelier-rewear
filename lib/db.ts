@@ -2,9 +2,15 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { D1Database } from "./d1";
 import { SCHEMA_STATEMENTS } from "./schema";
 import { seedProducts } from "./seed";
-import { DEFAULT_SETTINGS } from "./settings";
+import {
+  applyLegacyDeliveryMigration,
+  DEFAULT_SETTINGS,
+  isLegacyDeliverySettings,
+  settingsSchema,
+} from "./settings";
 
 const readyByDb = new WeakMap<object, Promise<void>>();
+const SETTINGS_DELIVERY_MIGRATION = "2026-12-24-delivery-rate";
 
 export class DbUnavailableError extends Error {
   constructor() {
@@ -103,9 +109,61 @@ async function initialise(db: D1Database): Promise<void> {
     if (statements.length > 0) await db.batch(statements);
   }
 
+  const settingsRow = await db.prepare("SELECT value FROM settings WHERE key = ?").bind("store").first<{ value: string }>();
+  if (!settingsRow) {
+    await db
+      .prepare("INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES (?, ?, ?)")
+      .bind("store", JSON.stringify(DEFAULT_SETTINGS), new Date().toISOString())
+      .run();
+  }
+
+  await migrateLegacyDeliverySettings(db);
+}
+
+async function migrateLegacyDeliverySettings(db: D1Database): Promise<void> {
+  const marker = await db
+    .prepare("SELECT id FROM migrations WHERE id = ?")
+    .bind(SETTINGS_DELIVERY_MIGRATION)
+    .first<{ id: string }>();
+  if (marker) return;
+
+  // Snapshot the exact row before claiming the migration. The conditional
+  // update below can only succeed while this row is unchanged, so an admin
+  // pause or rate change cannot be overwritten by the one-time upgrade.
+  const snapshot = await db
+    .prepare("SELECT value, updated_at FROM settings WHERE key = ?")
+    .bind("store")
+    .first<{ value: string; updated_at: string }>();
+  if (!snapshot) return;
+
+  let current;
+  try {
+    const parsed = settingsSchema.safeParse(JSON.parse(snapshot.value));
+    current = parsed.success ? parsed.data : null;
+  } catch {
+    current = null;
+  }
+
+  const isLegacy = current !== null && isLegacyDeliverySettings(current);
+
+  const claim = await db
+    .prepare("INSERT OR IGNORE INTO migrations (id, applied_at) VALUES (?, ?)")
+    .bind(SETTINGS_DELIVERY_MIGRATION, new Date().toISOString())
+    .run();
+  if (claim.meta?.changes !== 1 || !isLegacy || !current) return;
+
   await db
-    .prepare("INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES (?, ?, ?)")
-    .bind("store", JSON.stringify(DEFAULT_SETTINGS), new Date().toISOString())
+    .prepare(
+      `UPDATE settings SET value = ?, updated_at = ?
+       WHERE key = ? AND value = ? AND updated_at = ?`,
+    )
+    .bind(
+      JSON.stringify(applyLegacyDeliveryMigration(current)),
+      new Date().toISOString(),
+      "store",
+      snapshot.value,
+      snapshot.updated_at,
+    )
     .run();
 }
 

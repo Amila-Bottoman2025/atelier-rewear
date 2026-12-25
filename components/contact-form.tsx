@@ -82,7 +82,7 @@ export function ContactForm() {
           required
         />
         <span>
-          I consent to Atelier Rewear storing and using my details to reply to this enquiry, in line with the{" "}
+          I consent to ATELIER REWARE storing and using my details to reply to this enquiry, in line with the{" "}
           <a href="/info/privacy" className="link-underline">
             privacy notice
           </a>

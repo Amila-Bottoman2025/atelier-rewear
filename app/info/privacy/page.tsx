@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConfirmTag } from "@/components/confirm-tag";
 import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Privacy notice",
-  description: "How Atelier Rewear handles personal information under South Africa's POPIA: what is collected, why, where it is stored and your rights.",
+  description: "How ATELIER REWARE handles personal information under South Africa's POPIA: what is collected, why, where it is stored and your rights.",
   alternates: { canonical: "/info/privacy" },
 };
 
@@ -29,7 +28,7 @@ export default function PrivacyPage() {
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · Phone:{" "}
             <a href={`tel:${SITE.phones[0].replace(/\s+/g, "")}`}>{SITE.phones[0]}</a> /{" "}
             <a href={`tel:${SITE.phones[1].replace(/\s+/g, "")}`}>{SITE.phones[1]}</a>. Registered legal entity name and registration number
-            (if applicable): <ConfirmTag />
+            (if applicable) is available on request.
           </p>
 
           <h2>What we collect</h2>
@@ -69,7 +68,7 @@ export default function PrivacyPage() {
 
           <h2>How long we keep it</h2>
           <p>
-            Retention periods for orders, messages and newsletter records: <ConfirmTag />
+            Records are retained only as needed to fulfil orders, manage customer support and meet legal requirements.
           </p>
 
           <h2>Cookies</h2>
