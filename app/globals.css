@@ -1532,6 +1532,8 @@ picture[data-image-failed="true"] {
 }
 
 .gallery {
+  position: relative;
+  z-index: 10;
   display: grid;
   gap: 12px;
 }
