@@ -824,6 +824,7 @@ button {
 }
 
 .card {
+  position: relative;
   display: grid;
   gap: 12px;
   align-content: start;
