@@ -1,7 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { D1Database } from "./d1";
 import { SCHEMA_STATEMENTS } from "./schema";
-import { seedProducts } from "./seed";
+import { seedProducts, shouldRefreshSeedImageList } from "./seed";
 import {
   applyLegacyDeliveryMigration,
   DEFAULT_SETTINGS,
@@ -11,6 +11,7 @@ import {
 
 const readyByDb = new WeakMap<object, Promise<void>>();
 const SETTINGS_DELIVERY_MIGRATION = "2026-12-24-delivery-rate";
+const PRODUCT_IMAGES_MIGRATION = "2026-12-25-product-images";
 
 export class DbUnavailableError extends Error {
   constructor() {
@@ -109,6 +110,8 @@ async function initialise(db: D1Database): Promise<void> {
     if (statements.length > 0) await db.batch(statements);
   }
 
+  await migrateSeedProductImages(db, seed);
+
   const settingsRow = await db.prepare("SELECT value FROM settings WHERE key = ?").bind("store").first<{ value: string }>();
   if (!settingsRow) {
     await db
@@ -118,6 +121,43 @@ async function initialise(db: D1Database): Promise<void> {
   }
 
   await migrateLegacyDeliverySettings(db);
+}
+
+async function migrateSeedProductImages(
+  db: D1Database,
+  seed: ReturnType<typeof seedProducts>,
+): Promise<void> {
+  const marker = await db
+    .prepare("SELECT id FROM migrations WHERE id = ?")
+    .bind(PRODUCT_IMAGES_MIGRATION)
+    .first<{ id: string }>();
+  if (marker) return;
+
+  const products = await db
+    .prepare(`SELECT id, images FROM products WHERE id IN (${seed.map(() => "?").join(", ")})`)
+    .bind(...seed.map((product) => product.id))
+    .all<{ id: string; images: string }>();
+  const seededById = new Map(seed.map((product) => [product.id, product]));
+  const now = new Date().toISOString();
+  const statements = [
+    db
+      .prepare("INSERT OR IGNORE INTO migrations (id, applied_at) VALUES (?, ?)")
+      .bind(PRODUCT_IMAGES_MIGRATION, now),
+    ...(products.results ?? []).flatMap((row) => {
+      const product = seededById.get(row.id);
+      if (!product) return [];
+
+      const currentImages = parseJsonArray(row.images);
+      if (!shouldRefreshSeedImageList(currentImages, product.images)) return [];
+
+      return [
+        db
+          .prepare("UPDATE products SET images = ?, updated_at = ? WHERE id = ? AND images = ?")
+          .bind(JSON.stringify(product.images), now, row.id, row.images),
+      ];
+    }),
+  ];
+  await db.batch(statements);
 }
 
 async function migrateLegacyDeliverySettings(db: D1Database): Promise<void> {

@@ -102,8 +102,8 @@ The runtime (Cloudflare Workers + D1 + Web Crypto) handles HMAC and webhooks sec
 
 ## Media pipeline
 
-- Source photography is kept in `media-source/<yaga-id>/` (gitignored, outside `public/`, so it is never served).
-- `node scripts/optimize-media.mjs` writes WebP 480/960/1440 + AVIF 960 under `public/media/products/<yaga-id>/`; `scripts/prune-media.mjs` drops unused heavy variants (43 MB total, 250 files).
+- Source photography is kept in `media-source/<source-slug>/` (gitignored, outside `public/`, so it is never served). Name photos in display order as `01.jpg`, `02.jpg`, and so on.
+- To publish local product photos, run `node scripts/optimize-media.mjs`, then `node scripts/prune-media.mjs`, then `npm run photos:local -- --write`. This generates optimized variants under `public/media/products/<source-slug>/` and syncs every numbered `NN-480.webp` into `data/catalog.json`; the product detail gallery renders the full list. Product cards show the cover and one alternate on hover.
 - `components/product-image.tsx` renders `<picture>` with AVIF, WebP srcset, `sizes`, intrinsic dimensions and descriptive alt text.
 
 ## Verification status

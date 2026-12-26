@@ -58,3 +58,11 @@ export function seedProducts(): Product[] {
     updatedAt: now,
   }));
 }
+
+export function shouldRefreshSeedImageList(currentImages: string[], seededImages: string[]): boolean {
+  return (
+    currentImages.length > 0 &&
+    currentImages.length < seededImages.length &&
+    currentImages.every((image, index) => image === seededImages[index])
+  );
+}

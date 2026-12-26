@@ -9,7 +9,7 @@ import { formatZAR, parseRandToCents } from "../lib/money";
 import { generateReference } from "../lib/orders";
 import { signPaystackBody, verifyPaystackSignature } from "../lib/payments/paystack";
 import { constantTimeEqual, createAdminSession, hashIp, verifyAdminPassword, verifyAdminSession } from "../lib/security";
-import { seedProducts } from "../lib/seed";
+import { seedProducts, shouldRefreshSeedImageList } from "../lib/seed";
 import {
   applyLegacyDeliveryMigration,
   DEFAULT_SETTINGS,
@@ -212,6 +212,14 @@ test("seed catalog holds verified one-of-one products with clean data", () => {
   const highest = Math.max(...products.map((p) => p.priceCents));
   assert.equal(lowest, 65000);
   assert.equal(highest, 500000);
+});
+
+test("seed photo migration only extends unchanged catalog image prefixes", () => {
+  const seeded = ["/media/products/example/01", "/media/products/example/02", "/media/products/example/03"];
+  assert.equal(shouldRefreshSeedImageList(seeded.slice(0, 2), seeded), true);
+  assert.equal(shouldRefreshSeedImageList(seeded, seeded), false);
+  assert.equal(shouldRefreshSeedImageList([seeded[0], "/media/custom/photo"], seeded), false);
+  assert.equal(shouldRefreshSeedImageList([], seeded), false);
 });
 
 test("catalog IDs and slugs are unique and every configured photo exists locally", () => {
